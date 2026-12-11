@@ -139,6 +139,36 @@ main > section {
   .work__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Más trabajos: sigue a los destacados sin el aire de una sección nueva */
+main > .work-more { padding-top: 0; }
+
+.work-more__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.work-more__grid {
+  margin-top: var(--space-lg);
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+/* Si la última tarjeta queda sola en su fila, ocupa todo el ancho en
+   horizontal (la tarjeta se reordena en sections.css) */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .work-more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-more__grid > li:last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .work-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .work-more__grid > li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+}
+
 
 /* --- Habilidades ----------------------------------------------------------- */
 

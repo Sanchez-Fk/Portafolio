@@ -95,9 +95,11 @@ Plan aprobado: https://claude.ai/artifact/Wc3183KmKrBjUs25RwWoow
 - [ ] Borrar `legacy/` y publicar. Cada paso necesita aprobación por separado.
 
 ### Proyectos nuevos para la vitrina
-Prototipos web funcionales que se añadirán como proyectos. Ninguno está creado
-todavía.
-- [ ] Restaurante
-- [ ] Odontología
-- [ ] Tienda de música
-- [ ] Otros que José Manuel indique
+Hecho el 2026-12-11: la sección tiene destacados (Flowy y Esmalte) y debajo
+"Más trabajos" con Traste, Rescoldo, Kihap, Turno, Mini Bloques, Palabra Diaria
+y Spartan. Los demos llevan la etiqueta "Demo funcional".
+- [x] Repositorios públicos: Sanchez-Fk/traste-demo, rescoldo-demo,
+      esmalte-demo, kihap-demo y turno-demo.
+- [ ] José Manuel los conecta a Vercel y pasa las direcciones; entonces se
+      añade `url` a cada demo en `src/data/site.js`.
+- [ ] La intro (jose.ts) todavía dice `proyectos: ['spartan', 'flowy']`.

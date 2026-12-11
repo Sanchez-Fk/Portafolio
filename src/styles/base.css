@@ -55,6 +55,8 @@ a { color: inherit; }
 /* Etiqueta monoespaciada: cualquier metadato tecnico del sitio */
 .project__type,
 .project__stack li,
+.project__badge,
+.work-more__count,
 .about__fact dt,
 .site-footer__meta,
 .hero__scroll-hint,

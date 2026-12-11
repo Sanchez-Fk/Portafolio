@@ -1,9 +1,12 @@
 /**
- * Projects — tarjetas de proyecto
+ * Projects — destacados y "Más trabajos"
  *
- * Con tres proyectos o más, en escritorio con ratón, la sección se fija y el
- * scroll vertical mueve las tarjetas a lo ancho. En táctil no: secuestrar ese
- * scroll es mala idea, aunque la pantalla mida más de 1024px.
+ * Los proyectos con `featured` van en tarjetas grandes. Con tres destacados o
+ * más, en escritorio con ratón, la sección se fija y el scroll vertical mueve
+ * esas tarjetas a lo ancho. En táctil no: secuestrar ese scroll es mala idea,
+ * aunque la pantalla mida más de 1024px.
+ *
+ * El resto va debajo en una cuadrícula de tarjetas compactas, sin carrusel.
  */
 
 import { useEffect, useRef } from 'react';
@@ -15,12 +18,16 @@ import { gsap } from '../lib/gsap.js';
 
 const CAROUSEL_FROM = 3;
 
-function ProjectCard({ project, tag: Tag = 'li' }) {
+const featured = projects.filter((p) => p.featured);
+const more = projects.filter((p) => !p.featured);
+
+function ProjectCard({ project, tag: Tag = 'li', compact = false }) {
   const { t } = useI18n();
-  const { id, title, url, stack, cover } = project;
+  const { id, title, url, stack, cover, badge } = project;
+  const TitleTag = compact ? 'h4' : 'h3';
 
   return (
-    <Tag className="project">
+    <Tag className={compact ? 'project project--compact' : 'project'}>
       <div className="project__cover" aria-hidden="true">
         {cover ? (
           <img src={cover} alt="" width="1200" height="750" loading="lazy" decoding="async" />
@@ -31,13 +38,15 @@ function ProjectCard({ project, tag: Tag = 'li' }) {
           </>
         )}
       </div>
+      {/* Fuera de la portada, que es decorativa: el lector de pantalla sí debe oírla */}
+      {badge && <span className="project__badge">{t(`work.badge.${badge}`)}</span>}
 
       <p className="project__type">{t(`work.${id}.type`)}</p>
-      <h3 className="project__title">
+      <TitleTag className="project__title">
         {url ? (
           <a href={url} target="_blank" rel="noopener" aria-label={`${title}, ${t('a11y.newTab')}`}>{title}</a>
         ) : title}
-      </h3>
+      </TitleTag>
       <p className="project__desc">{t(`work.${id}.desc`)}</p>
 
       {stack.length > 0 && (
@@ -55,7 +64,7 @@ export function Projects() {
   const sectionRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
-  const useCarousel = projects.length >= CAROUSEL_FROM;
+  const useCarousel = featured.length >= CAROUSEL_FROM;
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -91,22 +100,41 @@ export function Projects() {
   }, [motion, useCarousel]);
 
   return (
-    <section ref={sectionRef} id="proyectos" className="work" aria-labelledby="work-title">
-      <SplitHeading id="work-title" className="section__title">{t('work.title')}</SplitHeading>
+    <>
+      <section ref={sectionRef} id="proyectos" className="work" aria-labelledby="work-title">
+        <SplitHeading id="work-title" className="section__title">{t('work.title')}</SplitHeading>
 
-      <div ref={viewportRef} className="work__viewport">
-        <ol ref={trackRef} className="work__list">
-          {projects.map((project) => (
-            useCarousel
-              ? <ProjectCard key={project.id} project={project} />
-              : (
-                <Reveal as="li" key={project.id} className="work__item">
-                  <ProjectCard project={project} tag="article" />
-                </Reveal>
-              )
-          ))}
-        </ol>
-      </div>
-    </section>
+        <div ref={viewportRef} className="work__viewport">
+          <ol ref={trackRef} className="work__list">
+            {featured.map((project) => (
+              useCarousel
+                ? <ProjectCard key={project.id} project={project} />
+                : (
+                  <Reveal as="li" key={project.id} className="work__item">
+                    <ProjectCard project={project} tag="article" />
+                  </Reveal>
+                )
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Sección aparte: si el carrusel fija la de arriba, esta no entra en el pin */}
+      {more.length > 0 && (
+        <section className="work-more" aria-labelledby="work-more-title">
+          <div className="work-more__head">
+            <h3 id="work-more-title" className="work-more__title">{t('work.more')}</h3>
+            <span className="work-more__count">{t('work.moreCount').replace('{n}', more.length)}</span>
+          </div>
+          <ul className="work-more__grid">
+            {more.map((project) => (
+              <Reveal as="li" key={project.id} className="work__item">
+                <ProjectCard project={project} tag="article" compact />
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
   );
 }

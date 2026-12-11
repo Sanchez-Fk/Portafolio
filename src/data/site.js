@@ -10,6 +10,11 @@
  *
  * `cover` también: sin captura, la tarjeta muestra una portada provisional
  * marcada como tal. Las capturas van a 1200 px de ancho en webp.
+ *
+ * `featured` lo lleva a las tarjetas grandes; el resto va a "Más trabajos".
+ * `badge` marca lo que no es un proyecto para un cliente real: 'demo' para
+ * los negocios ficticios y 'app' para Palabra Diaria. Su texto está en
+ * `work.badge.<badge>`.
  */
 
 import nodeLogo from '../assets/stack/nodedotjs.svg';
@@ -24,6 +29,12 @@ import cssLogo from '../assets/stack/css.svg';
 import gitLogo from '../assets/stack/git.svg';
 import flowyCover from '../assets/projects/flowy.webp';
 import miniBloquesCover from '../assets/projects/mini-bloques.webp';
+import esmalteCover from '../assets/projects/esmalte.webp';
+import trasteCover from '../assets/projects/traste.webp';
+import rescoldoCover from '../assets/projects/rescoldo.webp';
+import kihapCover from '../assets/projects/kihap.webp';
+import turnoCover from '../assets/projects/turno.webp';
+import palabraDiariaCover from '../assets/projects/palabra-diaria.webp';
 
 export const contact = {
   email: 'josemanuel.sanchez.06@gmail.com',
@@ -47,16 +58,48 @@ export const sections = [
 
 export const projects = [
   {
-    id: 'spartan',
-    title: 'Spartan',
-    stack: ['React', 'Node.js', 'WebSockets', 'Electron', 'Capacitor', 'React Native'],
-  },
-  {
     id: 'flowy',
     title: 'Flowy',
     url: 'https://flowy-panel.vercel.app/',
     cover: flowyCover,
+    featured: true,
     stack: [],
+  },
+  {
+    id: 'esmalte',
+    title: 'Esmalte',
+    cover: esmalteCover,
+    badge: 'demo',
+    featured: true,
+    stack: ['React', 'Three.js', 'GSAP', 'Motion'],
+  },
+  {
+    id: 'traste',
+    title: 'Traste',
+    cover: trasteCover,
+    badge: 'demo',
+    stack: ['React', 'React Router', 'SSR'],
+  },
+  {
+    id: 'rescoldo',
+    title: 'Rescoldo',
+    cover: rescoldoCover,
+    badge: 'demo',
+    stack: ['React', 'GSAP', 'Motion'],
+  },
+  {
+    id: 'kihap',
+    title: 'Kihap',
+    cover: kihapCover,
+    badge: 'demo',
+    stack: ['React', 'Three.js', 'GSAP'],
+  },
+  {
+    id: 'turno',
+    title: 'Turno',
+    cover: turnoCover,
+    badge: 'demo',
+    stack: ['React', 'Motion', 'SVG'],
   },
   {
     id: 'miniBloques',
@@ -64,6 +107,18 @@ export const projects = [
     url: 'https://mini-bloques.vercel.app/',
     cover: miniBloquesCover,
     stack: ['JavaScript', 'Three.js', 'CSS', 'Python'],
+  },
+  {
+    id: 'palabraDiaria',
+    title: 'Palabra Diaria',
+    cover: palabraDiariaCover,
+    badge: 'app',
+    stack: ['Kotlin', 'Jetpack Compose', 'Room'],
+  },
+  {
+    id: 'spartan',
+    title: 'Spartan',
+    stack: ['React', 'Node.js', 'WebSockets', 'Electron', 'Capacitor', 'React Native'],
   },
 ];
 

@@ -144,13 +144,14 @@
 /* --- Proyectos ------------------------------------------------------------- */
 
 .project {
+  --project-pad: var(--space-md);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
   width: 100%;
   overflow: hidden;
-  padding: var(--space-md);
+  padding: var(--project-pad);
   border: 1px solid var(--c-line-strong);
   border-radius: var(--radius-md);
   background: var(--grad-surface);
@@ -205,6 +206,22 @@
   color: var(--c-fg-body);
 }
 
+/* Etiqueta sobre la esquina de la portada: Demo funcional, App Android */
+.project__badge {
+  position: absolute;
+  top: calc(var(--project-pad) + var(--space-2xs));
+  left: calc(var(--project-pad) + var(--space-2xs));
+  z-index: 1;
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-sm);
+  background: var(--c-accent-chip);
+  color: var(--c-fg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  line-height: 1.4;
+}
+
 .project__type {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -247,6 +264,41 @@
   padding: var(--space-3xs) var(--space-2xs);
   border: 1px solid var(--c-line-strong);
   border-radius: var(--radius-sm);
+}
+
+/* Compacta: la cuadrícula de Más trabajos */
+.project--compact { --project-pad: var(--space-sm); }
+.project--compact .project__title { font-size: var(--fs-h3); font-weight: var(--fw-medium); }
+.project--compact .project__desc { font-size: var(--fs-sm); }
+.project--compact .project__stack { padding-top: var(--space-xs); }
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .work-more__grid > li:last-child:nth-child(2n + 1) .project--compact { display: grid; }
+}
+@media (min-width: 1024px) {
+  .work-more__grid > li:last-child:nth-child(3n + 1) .project--compact { display: grid; }
+}
+/* Solo aplica cuando las reglas de arriba la vuelven grid */
+.project--compact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  column-gap: var(--space-lg);
+  align-content: start;
+}
+.project--compact > :not(.project__cover, .project__badge) { grid-column: 2; }
+.project--compact > .project__cover { grid-column: 1; grid-row: 1 / span 5; margin-bottom: 0; }
+
+.work-more__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  color: var(--c-fg);
+}
+.work-more__count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-fg-faint);
 }
 
 /* Carrusel: solo lo activa Projects.jsx, a partir del tercer proyecto */
