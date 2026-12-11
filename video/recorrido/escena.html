@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Recorrido — escena</title>
+<!--
+  Escena del recorrido por los proyectos. componer.mjs la abre a 1600×900,
+  llama a render(p) con p de 0 a 1 y fotografía cada cuadro.
+
+  Sin texto a propósito: los rótulos los pone el sitio encima, traducidos.
+
+  Tramos de p:
+    0.00–0.30  laptop con Esmalte, se endereza y se acerca
+    0.30–0.58  la laptop gira a la izquierda y pasa a Kihap; entra el teléfono
+    0.56–0.86  laptop y teléfono se van; se abre un abanico de cinco navegadores
+    0.86–1.00  el abanico se aleja y se apaga para dejar sitio al rótulo final
+-->
+<style>
+  :root {
+    --bg: #10111B;
+    --glow: #2B2741;
+    --bezel: #1b1d29;
+    --edge: #3F424D;
+    --accent: #B5ABFC;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); }
+  .stage {
+    position: absolute; inset: 0;
+    perspective: 1800px;
+    perspective-origin: 50% 46%;
+    background:
+      radial-gradient(60% 55% at 50% 58%, var(--glow), transparent 70%),
+      var(--bg);
+  }
+  /* Grano fino para que los degradados no hagan bandas al comprimir */
+  .stage::after {
+    content: ""; position: absolute; inset: 0; opacity: .05; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .obj { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; will-change: transform, opacity; }
+  .screen { position: relative; overflow: hidden; background: #000; }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .screen img + img { opacity: 0; }
+
+  /* Laptop: pantalla 16:10 y base */
+  .laptop { width: 960px; margin: -300px 0 0 -480px; }
+  .laptop .lid { padding: 18px 18px 26px; border-radius: 22px 22px 8px 8px; background: var(--bezel); border: 1px solid var(--edge); box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+  .laptop .screen { width: 922px; height: 576px; border-radius: 6px; }
+  .laptop .base { height: 22px; margin: 0 -70px; border-radius: 0 0 26px 26px; background: linear-gradient(#2a2c38, #191a24); border: 1px solid var(--edge); border-top: 0; }
+  .laptop .base::before { content: ""; display: block; width: 160px; height: 8px; margin: 0 auto; border-radius: 0 0 10px 10px; background: #12131c; }
+
+  /* Teléfono */
+  .phone { width: 290px; margin: -300px 0 0 -145px; padding: 12px; border-radius: 46px; background: var(--bezel); border: 2px solid var(--edge); box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+  .phone .screen { width: 262px; height: 568px; border-radius: 36px; }
+  .phone .island { position: absolute; top: 22px; left: 50%; width: 86px; height: 24px; margin-left: -43px; border-radius: 14px; background: #000; z-index: 2; }
+
+  /* Navegador del abanico */
+  .browser { width: 620px; margin: -210px 0 0 -310px; border-radius: 14px; overflow: hidden; background: var(--bezel); border: 1px solid var(--edge); box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+  .browser .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--edge); }
+  .browser .screen { width: 620px; height: 388px; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="obj laptop" id="laptop">
+    <div class="lid"><div class="screen"><img id="lapA" alt=""><img id="lapB" alt=""></div></div>
+    <div class="base"></div>
+  </div>
+  <div class="obj phone" id="phone"><div class="island"></div><div class="screen"><img id="tel" alt=""></div></div>
+</div>
+
+<script>
+  /* Cuadros de cada toma: tmp/recorrido/<toma>/00001.jpg… (los pone componer.mjs) */
+  window.CLIPS = window.CLIPS || {};
+  const FAN = ['turno', 'traste', 'rescoldo', 'minibloques', 'flowy'];
+
+  const stage = document.getElementById('stage');
+  const browsers = FAN.map((clip) => {
+    const el = document.createElement('div');
+    el.className = 'obj browser';
+    el.innerHTML = '<div class="bar"><i></i><i></i><i></i></div><div class="screen"><img alt=""></div>';
+    stage.appendChild(el);
+    return { clip, el, img: el.querySelector('img') };
+  });
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const out = (t) => 1 - (1 - t) ** 3;
+
+  /* Cuadro de una toma para un avance t de 0 a 1 */
+  function frame(clip, t) {
+    const n = CLIPS[clip];
+    const i = Math.round(clamp(t) * (n - 1)) + 1;
+    return `../tmp/recorrido/${clip}/${String(i).padStart(5, '0')}.jpg`;
+  }
+  function setSrc(img, src) { if (img.getAttribute('src') !== src) img.src = src; }
+
+  function render(p) {
+    /* --- Laptop ---------------------------------------------------------- */
+    const rise = out(seg(p, 0, 0.22));            // entra y se endereza
+    const turn = io(seg(p, 0.30, 0.50));          // gira a la izquierda
+    const leave = io(seg(p, 0.56, 0.66));         // se va al fondo
+    const lap = $('laptop');
+    lap.style.transform = `
+      translate3d(${lerp(0, -230, turn)}px, ${lerp(120, 0, rise) + lerp(0, 40, leave)}px, ${lerp(-260, 0, rise) + lerp(0, -900, leave)}px)
+      rotateX(${lerp(24, 4, rise)}deg) rotateY(${lerp(0, 16, turn)}deg)
+      scale(${lerp(0.9, 1, rise) * lerp(1, 0.86, turn)})`;
+    lap.style.opacity = (lerp(0.45, 1, rise) * (1 - leave)).toFixed(3);
+    setSrc($('lapA'), frame('esmalte', seg(p, 0.02, 0.34)));
+    setSrc($('lapB'), frame('kihap', seg(p, 0.34, 0.62)));
+    $('lapB').style.opacity = io(seg(p, 0.33, 0.40)).toFixed(3);
+
+    /* --- Teléfono -------------------------------------------------------- */
+    const pin = out(seg(p, 0.36, 0.54));
+    const tel = $('phone');
+    tel.style.transform = `
+      translate3d(${lerp(900, 380, pin)}px, ${lerp(60, 20, pin) + lerp(0, 40, leave)}px, ${lerp(0, 120, pin) + lerp(0, -900, leave)}px)
+      rotateY(${lerp(-40, -12, pin)}deg) rotateZ(${lerp(8, 0, pin)}deg)`;
+    tel.style.opacity = (pin * (1 - leave)).toFixed(3);
+    setSrc($('tel'), frame('kihap-tel', seg(p, 0.38, 0.66)));
+
+    /* --- Abanico --------------------------------------------------------- */
+    const fade = io(seg(p, 0.88, 1));
+    browsers.forEach((b, i) => {
+      const k = i - (FAN.length - 1) / 2;          // -2 … 2
+      const t = out(seg(p, 0.63 + i * 0.03, 0.82 + i * 0.03));
+      const x = k * 330 * t;
+      const y = Math.abs(k) * 40 * t + lerp(220, -40, t);
+      const z = lerp(-1400, -Math.abs(k) * 190, t) + lerp(0, -500, fade);
+      b.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${-k * 14 * t}deg) rotateZ(${k * 2.5 * t}deg)`;
+      b.el.style.opacity = (t * lerp(1, 0.28, fade)).toFixed(3);
+      b.el.style.zIndex = String(10 - Math.abs(Math.round(k)));
+      setSrc(b.img, frame(b.clip, seg(p, 0.6, 1)));
+    });
+
+    return Promise.all([...document.images].filter((im) => im.getAttribute('src')).map((im) => im.decode().catch(() => {})));
+  }
+  window.render = render;
+</script>
+</body>
+</html>

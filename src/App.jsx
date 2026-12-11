@@ -8,6 +8,7 @@ import { About } from './sections/About.jsx';
 import { Contact } from './sections/Contact.jsx';
 import { Hero } from './sections/Hero.jsx';
 import { Projects } from './sections/Projects.jsx';
+import { Reel } from './sections/Reel.jsx';
 import { Skills } from './sections/Skills.jsx';
 import { SiteFooter } from './sections/SiteFooter.jsx';
 
@@ -23,6 +24,7 @@ function Page() {
       <JourneyRail />
       <main id="contenido">
         <Hero />
+        <Reel />
         <About />
         <Projects />
         <Skills />

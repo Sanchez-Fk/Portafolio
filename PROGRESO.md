@@ -103,3 +103,13 @@ y Spartan. Los demos llevan la etiqueta "Demo funcional".
 - [ ] José Manuel los conecta a Vercel y pasa las direcciones; entonces se
       añade `url` a cada demo en `src/data/site.js`.
 - [x] La intro (jose.ts) toma la lista de proyectos de `site.js`.
+
+### Recorrido por los proyectos (2026-12-11)
+Después del hero, un recorrido de ~3 pantallas que avanza con el scroll:
+Esmalte en una laptop, Kihap en laptop y teléfono, y un abanico con Turno,
+Traste, Rescoldo, Mini Bloques y Flowy. Son 150 cuadros webp (~4 MB) en un
+canvas, que solo se piden cuando la sección asoma. Cómo regenerarlo:
+`video/recorrido/README.md`.
+- [ ] José Manuel lo revisa en su teléfono real (fluidez y peso con datos).
+- [ ] Al publicar los demos, volver a grabarlos desde sus direcciones públicas
+      si cambian.

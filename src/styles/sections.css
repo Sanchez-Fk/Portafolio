@@ -469,3 +469,107 @@
   letter-spacing: var(--ls-mono);
   color: var(--c-fg-muted);
 }
+
+
+/* --- Recorrido (Reel.jsx) ---------------------------------------------------- */
+
+/* A sangre: sin el contenedor ni el aire de las demás secciones */
+main > .reel {
+  max-width: none;
+  padding: 0;
+}
+
+/* El alto decide cuánto scroll dura: ~3 pantallas de recorrido */
+.reel--scrub { height: 420svh; }
+
+.reel__stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-bg);
+}
+.reel--scrub .reel__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* Bordes desvanecidos: el recorrido entra y sale sin corte contra el fondo */
+.reel__stage::before,
+.reel__stage::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 18%;
+  z-index: 1;
+  pointer-events: none;
+}
+.reel__stage::before { top: 0; background: linear-gradient(var(--c-bg), transparent); }
+.reel__stage::after { bottom: 0; background: linear-gradient(transparent, var(--c-bg)); }
+
+.reel__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reel__still {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.reel__captions {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: clamp(var(--space-md), 5svh, var(--space-xl));
+  display: grid;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Todos en la misma celda: entran y salen en el mismo sitio */
+.reel__caption {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: start;
+  max-width: 46ch;
+}
+.reel--scrub .reel__caption { opacity: 0; visibility: hidden; }
+
+.reel__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-mono);
+  color: var(--c-accent);
+  font-feature-settings: "liga" 0;
+}
+.reel__text {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--c-fg);
+  text-wrap: balance;
+}
+.reel__caption--final .reel__text { font-size: var(--fs-numeral); letter-spacing: -0.02em; line-height: var(--lh-heading); }
+
+.reel__cta {
+  margin-top: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--c-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 0.25em;
+}
+.reel__cta:hover { color: var(--c-accent-bright); }
+
+/* Sin movimiento: imagen fija y el rótulo final debajo, en el flujo normal */
+.reel:not(.reel--scrub) .reel__stage { padding-block: var(--space-section); }
+.reel:not(.reel--scrub) .reel__stage::before,
+.reel:not(.reel--scrub) .reel__stage::after { display: none; }
+.reel:not(.reel--scrub) .reel__captions { position: static; margin-top: var(--space-lg); }
