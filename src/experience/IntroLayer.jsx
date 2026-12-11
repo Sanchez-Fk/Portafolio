@@ -15,6 +15,7 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../hooks/useI18n.jsx';
+import { projects } from '../data/site.js';
 import { gsap } from '../lib/gsap.js';
 import { motionEnabled } from '../lib/env.js';
 import { onTick } from '../lib/raf.js';
@@ -53,6 +54,9 @@ export function IntroLayer() {
   return <IntroEditor onExited={() => setMounted(false)} />;
 }
 
+/* Sale de site.js para que la intro nombre los mismos proyectos que la sección */
+const WORK_LIST = `[${projects.map(({ id }) => `'${id}'`).join(', ')}]`;
+
 /* Cada línea es una lista de [texto, clase]. Las clases pintan la sintaxis. */
 function useSource() {
   const { t } = useI18n();
@@ -62,7 +66,7 @@ function useSource() {
     [['  ' + t('intro.code.role') + ': ', 'y'], [`'${t('hero.role')}'`, 's'], [',', 'p']],
     [['  ' + t('intro.code.base') + ': ', 'y'], ["'Antioquia, CO'", 's'], [',', 'p']],
     [['  stack: ', 'y'], ["['React', 'Node.js', 'Python', 'WebSockets']", 's'], [',', 'p']],
-    [['  ' + t('intro.code.work') + ': ', 'y'], ["['spartan', 'flowy']", 's'], [',', 'p']],
+    [['  ' + t('intro.code.work') + ': ', 'y'], [WORK_LIST, 's'], [',', 'p']],
     [['  ' + t('intro.code.seek') + ': ', 'y'], [t('intro.code.seekValue'), 's'], [',', 'p']],
     [['};', 'p']],
     [],

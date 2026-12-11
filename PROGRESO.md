@@ -102,4 +102,4 @@ y Spartan. Los demos llevan la etiqueta "Demo funcional".
       esmalte-demo, kihap-demo y turno-demo.
 - [ ] José Manuel los conecta a Vercel y pasa las direcciones; entonces se
       añade `url` a cada demo en `src/data/site.js`.
-- [ ] La intro (jose.ts) todavía dice `proyectos: ['spartan', 'flowy']`.
+- [x] La intro (jose.ts) toma la lista de proyectos de `site.js`.
