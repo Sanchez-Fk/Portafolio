@@ -56,7 +56,7 @@ export const projects = [
     title: 'Flowy',
     url: 'https://flowy-panel.vercel.app/',
     cover: flowyCover,
-    stack: [],
+    stack: ['Next.js', 'Fastify', 'PostgreSQL', 'Redis'],
   },
   {
     id: 'miniBloques',
