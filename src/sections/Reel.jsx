@@ -26,12 +26,14 @@ const src = (i) => `/recorrido/${String(i + 1).padStart(3, '0')}.webp`;
 
 /* Tramo de avance en que se ve cada rótulo: [entra, sale] */
 const CAPTIONS = [
-  { key: 'reel.c1', range: [0, 0.27] },
+  { key: 'reel.c1', range: [0, 0.265] },
   { key: 'reel.c2', range: [0.32, 0.56] },
-  { key: 'reel.c3', range: [0.62, 0.84] },
+  { key: 'reel.c3', range: [0.62, 0.83] },
   { key: 'reel.c4', range: [0.88, 1.01], final: true },
 ];
-const FADE = 0.04;
+/* Cada rótulo termina de irse antes de que entre el siguiente: entre tramos
+   hay al menos 2 × FADE, así nunca se ven dos textos encimados */
+const FADE = 0.025;
 const VIDEO_BAND = 0.74;                 // alto de pantalla que ocupa el video
 const PORTRAIT_ZOOM = 1.15;
 
