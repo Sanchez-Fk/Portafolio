@@ -63,7 +63,7 @@ export const projects = [
     url: 'https://flowy-panel.vercel.app/',
     cover: flowyCover,
     featured: true,
-    stack: [],
+    stack: ['Next.js', 'Fastify', 'PostgreSQL', 'Redis'],
   },
   {
     id: 'esmalte',

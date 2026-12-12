@@ -41,7 +41,15 @@ const shots = {
   traste: { url: 'http://localhost:4504/', device: desk, seconds: 2.5, wait: 1.5, scroll: [0, 400] },
   rescoldo: { url: 'http://localhost:4505/', device: desk, seconds: 2.5, wait: 2, scroll: [0, 300] },
   minibloques: { url: 'https://mini-bloques.vercel.app/', device: desk, seconds: 2.5, wait: 2, scroll: [0, 300] },
-  flowy: { url: 'https://flowy-panel.vercel.app/', device: desk, seconds: 2.5, wait: 2, scroll: [0, 200] },
+  flowy: {
+    url: 'https://flowy-panel.vercel.app/',
+    device: desk,
+    seconds: 2.5,
+    wait: 2,
+    scroll: [0, 200],
+    // Su entrada es CSS (no la mueve el reloj de Playwright): tiempo real para que termine
+    before: (page) => page.waitForTimeout(3000),
+  },
 };
 
 const only = process.argv.slice(2);
