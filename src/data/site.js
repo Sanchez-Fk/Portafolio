@@ -68,6 +68,7 @@ export const projects = [
   {
     id: 'esmalte',
     title: 'Esmalte',
+    url: 'https://esmalte-demo.vercel.app/',
     cover: esmalteCover,
     badge: 'demo',
     featured: true,
@@ -76,6 +77,7 @@ export const projects = [
   {
     id: 'traste',
     title: 'Traste',
+    url: 'https://traste-demo.vercel.app/',
     cover: trasteCover,
     badge: 'demo',
     stack: ['React', 'React Router', 'SSR'],
@@ -83,6 +85,7 @@ export const projects = [
   {
     id: 'rescoldo',
     title: 'Rescoldo',
+    url: 'https://rescoldo-demo-jms.vercel.app/',
     cover: rescoldoCover,
     badge: 'demo',
     stack: ['React', 'GSAP', 'Motion'],
@@ -90,6 +93,7 @@ export const projects = [
   {
     id: 'kihap',
     title: 'Kihap',
+    url: 'https://kihap-demo.vercel.app/',
     cover: kihapCover,
     badge: 'demo',
     stack: ['React', 'Three.js', 'GSAP'],
@@ -97,6 +101,7 @@ export const projects = [
   {
     id: 'turno',
     title: 'Turno',
+    url: 'https://turno-demo-jms.vercel.app/',
     cover: turnoCover,
     badge: 'demo',
     stack: ['React', 'Motion', 'SVG'],
